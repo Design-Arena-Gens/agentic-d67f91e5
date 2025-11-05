@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora Cheat Menu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e3f2fd 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .cheat-container {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(227, 242, 253, 0.4);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .header {
+            background: linear-gradient(135deg, rgba(187, 222, 251, 0.6) 0%, rgba(200, 230, 201, 0.3) 100%);
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleShimmer 3s ease infinite;
+            letter-spacing: 2px;
+        }
+
+        @keyframes titleShimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .fps-badge {
+            background: rgba(200, 230, 201, 0.8);
+            backdrop-filter: blur(8px);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: #2e7d32;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.15);
+            animation: fpsPulse 2s ease infinite;
+        }
+
+        @keyframes fpsPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .control-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 18px;
+            box-shadow: 0 4px 12px rgba(31, 38, 135, 0.1);
+        }
+
+        .control-btn.minimize {
+            background: linear-gradient(135deg, #bbdefb 0%, #90caf9 100%);
+        }
+
+        .control-btn.settings {
+            background: linear-gradient(135deg, #ffccbc 0%, #ffab91 100%);
+        }
+
+        .control-btn.close {
+            background: linear-gradient(135deg, #ef9a9a 0%, #e57373 100%);
+        }
+
+        .control-btn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 6px 16px rgba(31, 38, 135, 0.2);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .panel {
+            background: rgba(227, 242, 253, 0.5);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .panel:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(31, 38, 135, 0.18);
+        }
+
+        .panel-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1976d2;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel-title::before {
+            content: '▸';
+            color: #00f2fe;
+            font-size: 20px;
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .control-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #424242;
+            margin-bottom: 8px;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(79, 172, 254, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 6px 16px rgba(79, 172, 254, 0.6);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 12px rgba(79, 172, 254, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .slider-value {
+            position: absolute;
+            right: 0;
+            top: -25px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #1976d2;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2px 8px;
+            border-radius: 8px;
+        }
+
+        .fov-canvas {
+            width: 100%;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 12px;
+            border: 2px dashed rgba(79, 172, 254, 0.3);
+            margin-top: 10px;
+        }
+
+        .dropdown {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 2px solid rgba(187, 222, 251, 0.5);
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            font-size: 14px;
+            color: #424242;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .dropdown:hover {
+            border-color: #4facfe;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .dropdown:focus {
+            border-color: #00f2fe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 52px;
+            height: 28px;
+            background: rgba(189, 189, 189, 0.4);
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .toggle-switch.active {
+            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(24px);
+        }
+
+        .toggle-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(187, 222, 251, 0.3);
+        }
+
+        .toggle-group:last-child {
+            border-bottom: none;
+        }
+
+        .toggle-label {
+            font-size: 14px;
+            color: #424242;
+            font-weight: 500;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 2px solid rgba(187, 222, 251, 0.5);
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            font-size: 14px;
+            color: #424242;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .input-field:focus {
+            border-color: #00f2fe;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(79, 172, 254, 0.3);
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(79, 172, 254, 0.4);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .button.danger {
+            background: linear-gradient(135deg, #ffccbc 0%, #ff8a65 100%);
+            box-shadow: 0 4px 12px rgba(255, 138, 101, 0.3);
+        }
+
+        .button.danger:hover {
+            box-shadow: 0 6px 16px rgba(255, 138, 101, 0.4);
+        }
+
+        .color-picker-wrapper {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .color-picker {
+            width: 50px;
+            height: 40px;
+            border-radius: 8px;
+            border: 2px solid rgba(187, 222, 251, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .color-picker:hover {
+            transform: scale(1.05);
+            border-color: #4facfe;
+        }
+
+        .stat-display {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(8px);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1976d2;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #616161;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .keybind-display {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #424242;
+            border: 1px solid rgba(187, 222, 251, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cheat-container">
+        <div class="header">
+            <h1 class="title">AURORA CHEAT</h1>
+            <div class="header-controls">
+                <div class="fps-badge" id="fpsCounter">144 FPS</div>
+                <button class="control-btn minimize" onclick="minimizeWindow()">−</button>
+                <button class="control-btn settings" onclick="openSettings()">⚙</button>
+                <button class="control-btn close" onclick="closeWindow()">×</button>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <!-- Aimbot Suite Panel -->
+            <div class="panel">
+                <div class="panel-title">Aimbot Suite</div>
+
+                <div class="control-group">
+                    <label class="control-label">Smoothness</label>
+                    <div class="slider-container">
+                        <span class="slider-value" id="smoothnessValue">50</span>
+                        <input type="range" min="0" max="100" value="50" class="slider" id="smoothnessSlider">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">FOV Circle Preview</label>
+                    <canvas class="fov-canvas" id="fovCanvas"></canvas>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">Target Bone</label>
+                    <select class="dropdown" id="boneSelector">
+                        <option value="head">🎯 Head</option>
+                        <option value="neck">⚡ Neck</option>
+                        <option value="chest">💚 Chest</option>
+                        <option value="spine">🔰 Spine</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <div class="toggle-group">
+                        <span class="toggle-label">Enable Aimbot</span>
+                        <div class="toggle-switch" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    <div class="toggle-group">
+                        <span class="toggle-label">Visible Check</span>
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ESP & Visuals Panel -->
+            <div class="panel">
+                <div class="panel-title">ESP & Visuals</div>
+
+                <div class="control-group">
+                    <div class="toggle-group">
+                        <span class="toggle-label">Box ESP</span>
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    <div class="toggle-group">
+                        <span class="toggle-label">Skeleton ESP</span>
+                        <div class="toggle-switch" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    <div class="toggle-group">
+                        <span class="toggle-label">Health Bars</span>
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    <div class="toggle-group">
+                        <span class="toggle-label">Distance Info</span>
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">Box Color</label>
+                    <div class="color-picker-wrapper">
+                        <input type="color" class="color-picker" value="#4facfe" id="boxColor">
+                        <span class="keybind-display" id="boxColorDisplay">#4facfe</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">Max Distance (m)</label>
+                    <div class="slider-container">
+                        <span class="slider-value" id="distanceValue">200m</span>
+                        <input type="range" min="50" max="500" value="200" class="slider" id="distanceSlider">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Movement & Misc Panel -->
+            <div class="panel">
+                <div class="panel-title">Movement & Misc</div>
+
+                <div class="control-group">
+                    <div class="toggle-group">
+                        <span class="toggle-label">Speed Hack</span>
+                        <div class="toggle-switch" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    <div class="toggle-group">
+                        <span class="toggle-label">No Recoil</span>
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    <div class="toggle-group">
+                        <span class="toggle-label">Infinite Ammo</span>
+                        <div class="toggle-switch" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    <div class="toggle-group">
+                        <span class="toggle-label">Rapid Fire</span>
+                        <div class="toggle-switch" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">Speed Multiplier</label>
+                    <div class="slider-container">
+                        <span class="slider-value" id="speedValue">1.5x</span>
+                        <input type="range" min="1" max="5" step="0.1" value="1.5" class="slider" id="speedSlider">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">Panic Key</label>
+                    <input type="text" class="input-field" value="INSERT" readonly>
+                </div>
+            </div>
+
+            <!-- Statistics & Config Panel -->
+            <div class="panel">
+                <div class="panel-title">Statistics & Config</div>
+
+                <div class="stat-display">
+                    <div class="stat-item">
+                        <div class="stat-value" id="killCount">247</div>
+                        <div class="stat-label">Total Kills</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="headshots">182</div>
+                        <div class="stat-label">Headshots</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="accuracy">73.6%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="uptime">2h 34m</div>
+                        <div class="stat-label">Session Time</div>
+                    </div>
+                </div>
+
+                <div class="control-group" style="margin-top: 20px;">
+                    <button class="button" onclick="saveConfig()">💾 Save Config</button>
+                </div>
+
+                <div class="control-group">
+                    <button class="button" onclick="loadConfig()">📂 Load Config</button>
+                </div>
+
+                <div class="control-group">
+                    <button class="button danger" onclick="resetConfig()">🔄 Reset All Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // FPS Counter Animation
+        let fps = 144;
+        setInterval(() => {
+            fps = 140 + Math.floor(Math.random() * 8);
+            document.getElementById('fpsCounter').textContent = fps + ' FPS';
+        }, 2000);
+
+        // Smoothness Slider
+        const smoothnessSlider = document.getElementById('smoothnessSlider');
+        const smoothnessValue = document.getElementById('smoothnessValue');
+        smoothnessSlider.addEventListener('input', (e) => {
+            smoothnessValue.textContent = e.target.value;
+            drawFOVCircle();
+        });
+
+        // FOV Canvas Drawing
+        const fovCanvas = document.getElementById('fovCanvas');
+        const ctx = fovCanvas.getContext('2d');
+
+        function drawFOVCircle() {
+            const width = fovCanvas.width = fovCanvas.offsetWidth * 2;
+            const height = fovCanvas.height = fovCanvas.offsetHeight * 2;
+            ctx.clearRect(0, 0, width, height);
+
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const radius = (smoothnessSlider.value / 100) * (width / 3);
+
+            // Draw circle
+            ctx.strokeStyle = '#4facfe';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Draw crosshair
+            ctx.strokeStyle = '#00f2fe';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(centerX - 15, centerY);
+            ctx.lineTo(centerX + 15, centerY);
+            ctx.moveTo(centerX, centerY - 15);
+            ctx.lineTo(centerX, centerY + 15);
+            ctx.stroke();
+
+            // Draw gradient fill
+            const gradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, radius);
+            gradient.addColorStop(0, 'rgba(79, 172, 254, 0.1)');
+            gradient.addColorStop(1, 'rgba(0, 242, 254, 0.05)');
+            ctx.fillStyle = gradient;
+            ctx.fill();
+        }
+
+        drawFOVCircle();
+
+        // Distance Slider
+        const distanceSlider = document.getElementById('distanceSlider');
+        const distanceValue = document.getElementById('distanceValue');
+        distanceSlider.addEventListener('input', (e) => {
+            distanceValue.textContent = e.target.value + 'm';
+        });
+
+        // Speed Slider
+        const speedSlider = document.getElementById('speedSlider');
+        const speedValue = document.getElementById('speedValue');
+        speedSlider.addEventListener('input', (e) => {
+            speedValue.textContent = parseFloat(e.target.value).toFixed(1) + 'x';
+        });
+
+        // Color Picker
+        const boxColor = document.getElementById('boxColor');
+        const boxColorDisplay = document.getElementById('boxColorDisplay');
+        boxColor.addEventListener('input', (e) => {
+            boxColorDisplay.textContent = e.target.value;
+        });
+
+        // Toggle Switch Function
+        function toggleSwitch(element) {
+            element.classList.toggle('active');
+        }
+
+        // Control Button Functions
+        function minimizeWindow() {
+            const container = document.querySelector('.cheat-container');
+            container.style.transform = 'scale(0.95)';
+            container.style.opacity = '0.7';
+            setTimeout(() => {
+                container.style.transform = 'scale(1)';
+                container.style.opacity = '1';
+            }, 300);
+        }
+
+        function openSettings() {
+            alert('Settings panel coming soon!');
+        }
+
+        function closeWindow() {
+            if (confirm('Are you sure you want to close Aurora Cheat?')) {
+                document.querySelector('.cheat-container').style.opacity = '0';
+                document.querySelector('.cheat-container').style.transform = 'scale(0.8)';
+            }
+        }
+
+        // Config Functions
+        function saveConfig() {
+            const notification = document.createElement('div');
+            notification.textContent = '✓ Configuration saved successfully!';
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+                color: #2e7d32;
+                padding: 16px 24px;
+                border-radius: 12px;
+                box-shadow: 0 8px 24px rgba(76, 175, 80, 0.3);
+                font-weight: 600;
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        function loadConfig() {
+            const notification = document.createElement('div');
+            notification.textContent = '✓ Configuration loaded successfully!';
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #bbdefb 0%, #90caf9 100%);
+                color: #1565c0;
+                padding: 16px 24px;
+                border-radius: 12px;
+                box-shadow: 0 8px 24px rgba(25, 118, 210, 0.3);
+                font-weight: 600;
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        function resetConfig() {
+            if (confirm('Are you sure you want to reset all settings?')) {
+                smoothnessSlider.value = 50;
+                smoothnessValue.textContent = '50';
+                distanceSlider.value = 200;
+                distanceValue.textContent = '200m';
+                speedSlider.value = 1.5;
+                speedValue.textContent = '1.5x';
+                boxColor.value = '#4facfe';
+                boxColorDisplay.textContent = '#4facfe';
+                drawFOVCircle();
+
+                const notification = document.createElement('div');
+                notification.textContent = '✓ All settings reset to default!';
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: linear-gradient(135deg, #ffccbc 0%, #ffab91 100%);
+                    color: #d84315;
+                    padding: 16px 24px;
+                    border-radius: 12px;
+                    box-shadow: 0 8px 24px rgba(255, 87, 34, 0.3);
+                    font-weight: 600;
+                    z-index: 1000;
+                    animation: slideIn 0.3s ease;
+                `;
+                document.body.appendChild(notification);
+                setTimeout(() => notification.remove(), 3000);
+            }
+        }
+
+        // Statistics Animation
+        function animateStats() {
+            const stats = {
+                kills: document.getElementById('killCount'),
+                headshots: document.getElementById('headshots'),
+                accuracy: document.getElementById('accuracy')
+            };
+
+            setInterval(() => {
+                const kills = parseInt(stats.kills.textContent) + Math.floor(Math.random() * 2);
+                stats.kills.textContent = kills;
+
+                if (Math.random() > 0.5) {
+                    const headshots = parseInt(stats.headshots.textContent) + 1;
+                    stats.headshots.textContent = headshots;
+                }
+
+                const accuracy = (73 + Math.random() * 2).toFixed(1);
+                stats.accuracy.textContent = accuracy + '%';
+            }, 5000);
+        }
+
+        animateStats();
+
+        // Session Timer
+        let sessionSeconds = 9240; // 2h 34m
+        setInterval(() => {
+            sessionSeconds++;
+            const hours = Math.floor(sessionSeconds / 3600);
+            const minutes = Math.floor((sessionSeconds % 3600) / 60);
+            document.getElementById('uptime').textContent = `${hours}h ${minutes}m`;
+        }, 60000);
+    </script>
+</body>
+</html>
